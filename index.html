@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gooning party</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .logo-container {
+            opacity: 0;
+            transform: scale(0.8);
+            animation: fadeInZoom 2s ease-out forwards;
+        }
+
+        .logo {
+            width: 350px;
+            height: auto;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border-radius: 12px;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 30px rgba(255, 120, 35, 0.8)) drop-shadow(0 0 60px rgba(255, 120, 35, 0.8));
+        }
+
+        @keyframes fadeInZoom {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                width: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <img 
+            src="https://cdn.discordapp.com/attachments/1206982787148550144/1410776321990332567/labubu_huehziuaehiroluhhuiopaerzerhiupihziuhtiouezr.png?ex=68b23f56&is=68b0edd6&hm=752f36e76080fd458c901e43cc305651d961158eea3e9b817704aaef336d47a7&"
+            alt="Logo"
+            class="logo"
+            onclick="window.open('https://soundcloud.com/mkalaprod', '_blank')"
+        >
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const logo = document.querySelector('.logo');
+            
+            logo.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            
+            logo.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+            
+            logo.addEventListener('click', function(e) {
+                e.preventDefault();
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1.05)';
+                    window.open('https://soundcloud.com/mkalaprod', '_blank');
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
